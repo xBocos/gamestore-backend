@@ -4,6 +4,7 @@ import com.gamestore.gamestore_backend.entity.Console;
 import com.gamestore.gamestore_backend.repository.ConsoleRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,6 +25,12 @@ public class ConsoleService {
     }
 
     public Console save(Console console) {
+        if (console.getId() != null) {
+            if (consoleRepository.existsById(console.getId())) {
+                throw new DataIntegrityViolationException("Console already exists with id: " + console.getId());
+            }
+            throw new IllegalArgumentException("Do not provide an ID when creating a new console");
+        }
         return consoleRepository.save(console);
     }
 

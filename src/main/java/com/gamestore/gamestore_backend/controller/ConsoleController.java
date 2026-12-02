@@ -53,7 +53,8 @@ public class ConsoleController {
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Console created"),
             @ApiResponse(responseCode = "400", description = "Validation error"),
-            @ApiResponse(responseCode = "403", description = "Forbidden")
+            @ApiResponse(responseCode = "403", description = "Forbidden"),
+            @ApiResponse(responseCode = "409", description = "Console ID already exists")
     })
     @PostMapping
     public ResponseEntity<Console> create(

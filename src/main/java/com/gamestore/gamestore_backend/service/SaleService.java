@@ -7,6 +7,7 @@ import com.gamestore.gamestore_backend.repository.GameRepository;
 import com.gamestore.gamestore_backend.repository.SaleRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,6 +33,13 @@ public class SaleService {
 
     @Transactional
     public Sale createSale(Sale sale) {
+        if (sale.getId() != null) {
+            if (saleRepository.existsById(sale.getId())) {
+                throw new DataIntegrityViolationException("Sale already exists with id: " + sale.getId());
+            }
+            throw new IllegalArgumentException("Do not provide an ID when creating a new sale");
+        }
+
         sale.setSaleDate(LocalDateTime.now());
         BigDecimal total = BigDecimal.ZERO;
 

@@ -53,7 +53,8 @@ public class GameController {
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Game created"),
             @ApiResponse(responseCode = "400", description = "Validation error"),
-            @ApiResponse(responseCode = "403", description = "Forbidden")
+            @ApiResponse(responseCode = "403", description = "Forbidden"),
+            @ApiResponse(responseCode = "409", description = "Game ID already exists")
     })
     @PostMapping
     public ResponseEntity<Game> create(

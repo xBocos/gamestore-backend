@@ -54,7 +54,8 @@ public class SaleController {
             @ApiResponse(responseCode = "201", description = "Sale registered and stock updated"),
             @ApiResponse(responseCode = "400", description = "Insufficient stock or invalid data"),
             @ApiResponse(responseCode = "403", description = "Forbidden"),
-            @ApiResponse(responseCode = "404", description = "Game not found")
+            @ApiResponse(responseCode = "404", description = "Game not found"),
+            @ApiResponse(responseCode = "409", description = "Sale ID already exists")
     })
     @PostMapping
     public ResponseEntity<Sale> create(

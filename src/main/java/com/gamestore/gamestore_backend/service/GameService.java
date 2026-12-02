@@ -6,6 +6,7 @@ import com.gamestore.gamestore_backend.repository.ConsoleRepository;
 import com.gamestore.gamestore_backend.repository.GameRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -27,6 +28,13 @@ public class GameService {
     }
 
     public Game save(Game game) {
+        if (game.getId() != null) {
+            if (gameRepository.existsById(game.getId())) {
+                throw new DataIntegrityViolationException("Game already exists with id: " + game.getId());
+            }
+            throw new IllegalArgumentException("Do not provide an ID when creating a new game");
+        }
+
         Long consoleId = game.getConsole().getId();
         Console console = consoleRepository.findById(consoleId)
                 .orElseThrow(() -> new EntityNotFoundException("Console not found with id: " + consoleId));
